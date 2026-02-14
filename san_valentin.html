@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi princesa hermosa 💜</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #1a0033;
+            background: linear-gradient(135deg, #1a0033 0%, #2d0a4e 25%, #4a1572 50%, #2d0a4e 75%, #1a0033 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Corazones flotantes de fondo */
+        .floating-hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 25px;
+            opacity: 0.15;
+            animation: float linear infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.15;
+            }
+            90% {
+                opacity: 0.15;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Estrellas brillantes */
+        .stars {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: #ff69b4;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #ff69b4;
+            opacity: 0;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        .container {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 240, 255, 0.95) 100%);
+            border-radius: 30px;
+            padding: 50px 70px;
+            max-width: 900px;
+            width: 90%;
+            box-shadow: 0 30px 90px rgba(255, 105, 180, 0.4), 0 0 60px rgba(138, 43, 226, 0.3);
+            position: relative;
+            z-index: 10;
+            border: 3px solid #ff69b4;
+        }
+
+        /* Imagen de Kuromi en la esquina */
+        .kuromi-corner {
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            width: 120px;
+            height: 120px;
+            background: url('https://i.pinimg.com/originals/dd/e9/67/dde967bb65f6c4d0969ac6e8ae028e68.png') center/contain no-repeat;
+            filter: drop-shadow(0 5px 15px rgba(138, 43, 226, 0.5));
+            animation: bounce 2s ease-in-out infinite;
+            z-index: 15;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0px) rotate(-15deg); }
+            50% { transform: translateY(-10px) rotate(-15deg); }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .header h1 {
+            font-family: 'Caveat', cursive;
+            font-size: 3.5em;
+            background: linear-gradient(135deg, #8b008b, #ff1493, #ff69b4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.3);
+        }
+
+        /* Contador de tiempo */
+        .time-counter {
+            background: linear-gradient(135deg, #8b008b 0%, #ff1493 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin: 30px 0;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(255, 20, 147, 0.4);
+            border: 2px solid #ff69b4;
+        }
+
+        .time-counter-title {
+            font-size: 1.3em;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-family: 'Caveat', cursive;
+        }
+
+        .time-display {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .time-unit {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px 20px;
+            border-radius: 15px;
+            min-width: 80px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .time-number {
+            font-size: 2em;
+            font-weight: 700;
+            display: block;
+        }
+
+        .time-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .header .subtitle {
+            font-size: 1.2em;
+            color: #ff1493;
+            font-weight: 600;
+            font-style: italic;
+        }
+
+        .divider {
+            width: 150px;
+            height: 3px;
+            background: linear-gradient(to right, transparent, #ff69b4, #8b008b, #ff69b4, transparent);
+            margin: 40px auto;
+            border-radius: 10px;
+        }
+
+        .letter {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1em;
+            line-height: 1.9;
+            color: #4a0066;
+            text-align: left;
+            margin-bottom: 35px;
+            font-weight: 300;
+        }
+
+        .letter p {
+            margin-bottom: 25px;
+        }
+
+        .highlight {
+            color: #ff1493;
+            font-weight: 600;
+            text-shadow: 0 0 10px rgba(255, 20, 147, 0.3);
+        }
+
+        .moment-box {
+            background: linear-gradient(135deg, #ffeeff 0%, #ffe0ff 100%);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 40px 0;
+            border-left: 5px solid #ff69b4;
+            border-right: 5px solid #8b008b;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(255, 105, 180, 0.2);
+        }
+
+        .moment-box:hover {
+            transform: translateX(10px) scale(1.02);
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.4);
+        }
+
+        .moment-title {
+            font-family: 'Caveat', cursive;
+            font-size: 1.8em;
+            color: #8b008b;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .moment-text {
+            color: #5a0080;
+            line-height: 1.8;
+            font-size: 1.05em;
+        }
+
+        .question-section {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .the-question {
+            font-family: 'Caveat', cursive;
+            font-size: 2.8em;
+            background: linear-gradient(135deg, #8b008b, #ff1493);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 18px 45px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+            color: white;
+            box-shadow: 0 8px 25px rgba(255, 20, 147, 0.4);
+            border: 3px solid #ff69b4;
+        }
+
+        .yes-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 20, 147, 0.6);
+        }
+
+        .no-btn {
+            background: white;
+            color: #8b008b;
+            border: 3px solid #ff69b4;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .celebration {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a0033 0%, #4a1572 50%, #1a0033 100%);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .celebration.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .celebration-content {
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .celebration-kuromi {
+            width: 200px;
+            height: 200px;
+            background: url('https://i.pinimg.com/originals/0c/04/8a/0c048af0d0b1dd4b0dd2c0f7e3a2ec3c.png') center/contain no-repeat;
+            margin: 0 auto 30px;
+            animation: celebrationBounce 1s ease infinite;
+        }
+
+        @keyframes celebrationBounce {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.1) rotate(5deg); }
+        }
+
+        .celebration-content h2 {
+            font-family: 'Caveat', cursive;
+            font-size: 4em;
+            margin-bottom: 30px;
+            font-weight: 700;
+            color: #ff69b4;
+            text-shadow: 0 0 20px rgba(255, 105, 180, 0.8);
+            animation: fadeInUp 1s ease;
+        }
+
+        .celebration-content p {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            font-weight: 400;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hearts-rain {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1001;
+        }
+
+        .falling-heart {
+            position: absolute;
+            font-size: 30px;
+            opacity: 0.8;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            from {
+                transform: translateY(-100px) rotate(0deg);
+            }
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        .romantic-quote {
+            background: linear-gradient(135deg, #ffeeff 0%, #ffe0ff 100%);
+            padding: 40px;
+            border-radius: 20px;
+            margin: 40px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid #ff69b4;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.3);
+        }
+
+        .romantic-quote:before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 120px;
+            color: rgba(255, 105, 180, 0.2);
+            font-family: 'Caveat', cursive;
+        }
+
+        .quote-text {
+            font-family: 'Caveat', cursive;
+            font-size: 1.8em;
+            color: #8b008b;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+            line-height: 1.6;
+        }
+
+        /* Kuromi decorativa en el fondo */
+        .kuromi-bg-left {
+            position: fixed;
+            bottom: 50px;
+            left: -50px;
+            width: 250px;
+            height: 250px;
+            background: url('https://i.pinimg.com/originals/3d/47/d9/3d47d9e3c0c8a8f8f0c6c6e9c3a5e5e5.png') center/contain no-repeat;
+            opacity: 0.1;
+            z-index: 2;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .kuromi-bg-right {
+            position: fixed;
+            top: 100px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background: url('https://i.pinimg.com/originals/59/5d/80/595d80a3c3f3e4e4c8a8f0f5e5e5e5e5.png') center/contain no-repeat;
+            opacity: 0.1;
+            z-index: 2;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 25px;
+            }
+            
+            .header h1 {
+                font-size: 2.5em;
+            }
+            
+            .kuromi-corner {
+                width: 80px;
+                height: 80px;
+                top: -30px;
+                right: -30px;
+            }
+            
+            .letter {
+                font-size: 1em;
+            }
+            
+            .buttons {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            button {
+                width: 100%;
+            }
+
+            .time-display {
+                gap: 10px;
+            }
+
+            .time-unit {
+                min-width: 70px;
+                padding: 10px 15px;
+            }
+
+            .time-number {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    <div class="floating-hearts" id="floatingHearts"></div>
+    <div class="kuromi-bg-left"></div>
+    <div class="kuromi-bg-right"></div>
+
+    <div class="container">
+        <div class="kuromi-corner"></div>
+        
+        <div class="header">
+            <h1>Para mi princesa hermosa</h1>
+            <div class="subtitle">14 de febrero de 2026</div>
+        </div>
+
+        <div class="time-counter">
+            <div class="time-counter-title">💜 Nuestro amor comenzó hace... 💜</div>
+            <div class="time-display" id="timeCounter">
+                <div class="time-unit">
+                    <span class="time-number" id="days">0</span>
+                    <span class="time-label">Días</span>
+                </div>
+                <div class="time-unit">
+                    <span class="time-number" id="hours">0</span>
+                    <span class="time-label">Horas</span>
+                </div>
+                <div class="time-unit">
+                    <span class="time-number" id="minutes">0</span>
+                    <span class="time-label">Minutos</span>
+                </div>
+                <div class="time-unit">
+                    <span class="time-number" id="seconds">0</span>
+                    <span class="time-label">Segundos</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="letter">
+            <p>Mi vida,</p>
+            
+            <p>Hay días que marcan la diferencia, y este 14 de febrero quiero que sea uno de esos días especiales que recordemos juntos, no necesito rosas perfectas ni chocolates caros para demostrarte lo que significas para mí... solo necesito que sepas que eres <span class="highlight">la persona más importante</span> en mi vida.</p>
+            
+            <p>Cada momento a tu lado es un regalo, tu risa ilumina incluso los días más grises, tu voz es mi canción favorita y tu presencia es mi lugar favorito en el mundo.</p>
+        </div>
+
+        <div class="moment-box">
+            <div class="moment-title">Lo que más amo de ti</div>
+            <div class="moment-text">
+                Amo cómo me haces sentir cuando estoy contigo, como si todo estuviera bien en el mundo. Amo tu forma de ser, tu corazón tan bonito, y cómo haces que cada día sea mejor solo con estar ahí.
+            </div>
+        </div>
+
+        <div class="romantic-quote">
+            <div class="quote-text">
+                Contigo encontré algo que no sabía que estaba buscando: un hogar en otra persona
+            </div>
+        </div>
+
+        <div class="letter">
+            <p>Mi niña hermosa, sé que las palabras a veces no son suficientes para expresar todo lo que siento, pero quiero que sepas que cada latido de mi corazón te pertenece, eres mi <span class="highlight">inspiración</span>, mi <span class="highlight">motivación</span>, y la razón por la que sonrío cada día.</p>
+            
+            <p>Por eso, en este día tan especial, quiero preguntarte algo que llevo días pensando...</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="question-section">
+            <div class="the-question">
+                ¿Serías mi San Valentín?
+            </div>
+            
+            <div class="buttons">
+                <button class="yes-btn" onclick="sayYes()">Sí, mi amor 💕</button>
+                <button class="no-btn" onclick="sayNo()" id="noBtn">Déjame pensarlo...</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="celebration" id="celebration">
+        <div class="hearts-rain" id="heartsRain"></div>
+        <div class="celebration-content">
+            <div class="celebration-kuromi"></div>
+            <h2>Sabía que dirías que sí ✨</h2>
+            <p>Eres la mejor San Valentín que pude pedir</p>
+            <p>Te amo, mi princesa hermosa 💕</p>
+        </div>
+    </div>
+
+    <script>
+        // Contador de tiempo desde 4 de octubre 2024
+        function updateCounter() {
+            const startDate = new Date('2024-10-04T00:00:00');
+            const now = new Date();
+            const diff = now - startDate;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = hours;
+            document.getElementById('minutes').textContent = minutes;
+            document.getElementById('seconds').textContent = seconds;
+        }
+
+        // Actualizar contador cada segundo
+        updateCounter();
+        setInterval(updateCounter, 1000);
+
+        // Crear estrellas brillantes
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            star.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Crear corazones flotantes de fondo
+        const floatingHeartsContainer = document.getElementById('floatingHearts');
+        for (let i = 0; i < 15; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.textContent = ['💜', '💗', '💖', '🖤'][Math.floor(Math.random() * 4)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 10 + 15) + 's';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            floatingHeartsContainer.appendChild(heart);
+        }
+
+        // Botón NO que cambia y se mueve (función original mantenida)
+        let noClickCount = 0;
+        const noMessages = [
+            "Déjame pensarlo...",
+            "¿Estás segura? 🥺",
+            "Piénsalo bien...",
+            "Mi vida, di que sí 💕",
+            "Por favor, princesa... 🥹",
+            "Solo di que sí..."
+        ];
+
+        function sayNo() {
+            const noBtn = document.getElementById('noBtn');
+            noClickCount++;
+            
+            if (noClickCount < noMessages.length) {
+                noBtn.textContent = noMessages[noClickCount];
+                const newScale = 1 - (noClickCount * 0.12);
+                noBtn.style.transform = `scale(${newScale})`;
+            } else {
+                const maxX = 150;
+                const maxY = 100;
+                
+                const randomX = (Math.random() - 0.5) * maxX;
+                const randomY = (Math.random() - 0.5) * maxY;
+                
+                noBtn.style.position = 'relative';
+                noBtn.style.left = randomX + 'px';
+                noBtn.style.top = randomY + 'px';
+                noBtn.textContent = "¡Ya di que sí! 😊";
+            }
+        }
+
+        function sayYes() {
+            const celebration = document.getElementById('celebration');
+            const heartsRain = document.getElementById('heartsRain');
+            
+            celebration.classList.add('active');
+            
+            const heartSymbols = ['💜', '💗', '💖', '💕', '💓', '🖤', '✨'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'falling-heart';
+                    heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                    heart.style.animationDelay = Math.random() * 2 + 's';
+                    heartsRain.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 8000);
+                }, i * 100);
+            }
+        }
+
+        // Efecto parallax suave en los moment-box
+        document.querySelectorAll('.moment-box').forEach(box => {
+            box.addEventListener('mousemove', (e) => {
+                const rect = box.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const moveX = (x / rect.width - 0.5) * 10;
+                const moveY = (y / rect.height - 0.5) * 10;
+                
+                box.style.transform = `translate(${moveX}px, ${moveY}px)`;
+            });
+            
+            box.addEventListener('mouseleave', () => {
+                box.style.transform = 'translate(0, 0)';
+            });
+        });
+    </script>
+</body>
+</html>
